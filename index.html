@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event App Comparison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #f8f8fa;
+    --surface: #ffffff;
+    --surface-hover: #f3f3f6;
+    --border: rgba(0,0,0,0.07);
+    --border-strong: rgba(0,0,0,0.12);
+    --text-primary: #1a1a22;
+    --text-secondary: #6b6b80;
+    --text-tertiary: #9a9aae;
+    --accent: #7c6ce7;
+    --accent-dim: rgba(124,108,231,0.08);
+    --green: #18a065;
+    --green-dim: rgba(24,160,101,0.08);
+    --amber: #c48a15;
+    --amber-dim: rgba(196,138,21,0.08);
+    --red: #d94a4a;
+    --red-dim: rgba(217,74,74,0.08);
+    --blue: #3b7de0;
+    --blue-dim: rgba(59,125,224,0.08);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 120px;
+  }
+
+  /* -- Header -- */
+  .header {
+    margin-bottom: 56px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .header .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .header h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--text-primary) 0%, #4a4a5a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    max-width: 520px;
+  }
+
+  /* -- Requirements pills -- */
+  .requirements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .requirements span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  /* -- Cards -- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .card:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .card.recommended {
+    border-color: rgba(124,108,231,0.25);
+  }
+  .card.recommended::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .card h2 {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .card h2 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .card h2 a:hover {
+    color: var(--accent);
+  }
+  .card .domain {
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-tertiary);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  a.domain:hover {
+    color: var(--accent);
+  }
+  .card .subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge.recommended {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+  .badge.social {
+    color: var(--amber);
+    background: var(--amber-dim);
+  }
+  .badge.whatsapp {
+    color: var(--green);
+    background: var(--green-dim);
+  }
+  .badge.design {
+    color: var(--blue);
+    background: var(--blue-dim);
+  }
+
+  /* -- Feature grid inside cards -- */
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .feature {
+    background: var(--bg);
+    padding: 14px 16px;
+  }
+  .feature-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin-bottom: 6px;
+  }
+  .feature-value {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* -- Best for / limitation -- */
+  .card-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .card-footer-item {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .card-footer-item .footer-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+  .card-footer-item .footer-label.limit {
+    color: var(--text-tertiary);
+  }
+  .card-footer-item p {
+    color: var(--text-secondary);
+  }
+
+  /* -- WhatsApp detail section -- */
+  .detail-section {
+    margin-top: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .detail-section summary {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    user-select: none;
+  }
+  .detail-section summary::before {
+    content: '›';
+    font-size: 16px;
+    color: var(--text-tertiary);
+    transition: transform 0.2s;
+    display: inline-block;
+    width: 12px;
+  }
+  .detail-section[open] summary::before {
+    transform: rotate(90deg);
+  }
+  .detail-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .detail-list li {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    padding-left: 18px;
+    position: relative;
+    list-style: none;
+  }
+  .detail-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+  }
+  .detail-list strong {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+
+  /* -- Comparison Table -- */
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin: 48px 0 16px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    font-size: 13px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .comparison-table th,
+  .comparison-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .comparison-table thead th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    background: var(--bg);
+  }
+  .comparison-table tbody tr:last-child td { border-bottom: none; }
+  .comparison-table tbody td:first-child {
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .comparison-table tbody td {
+    color: var(--text-secondary);
+  }
+  .comparison-table .pill {
+    display: inline-flex;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .pill.strong { color: var(--green); background: var(--green-dim); }
+  .pill.good { color: var(--blue); background: var(--blue-dim); }
+  .pill.partial { color: var(--amber); background: var(--amber-dim); }
+  .pill.weak { color: var(--red); background: var(--red-dim); }
+  .pill.none { color: var(--text-tertiary); background: rgba(255,255,255,0.04); }
+  .pill.yes { color: var(--green); background: var(--green-dim); }
+
+  /* -- Not Recommended -- */
+  .dismissed-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+    font-size: 13px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .dismissed-table th,
+  .dismissed-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .dismissed-table thead th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    background: var(--bg);
+  }
+  .dismissed-table tbody tr:last-child td { border-bottom: none; }
+  .dismissed-table td:first-child { font-weight: 600; color: var(--text-secondary); }
+  .dismissed-table td { color: var(--text-tertiary); }
+
+  /* -- Bottom line -- */
+  .bottom-line {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-top: 16px;
+    animation: fadeUp 0.5s ease both;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .bottom-line h3 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .bottom-line p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+  .bottom-line p:last-child { margin-bottom: 0; }
+  .bottom-line strong { color: var(--text-primary); font-weight: 600; }
+  .bottom-line .combo {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--accent-dim);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(124,108,231,0.18);
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+
+  /* -- Responsive -- */
+  @media (max-width: 600px) {
+    body { padding: 32px 16px 80px; }
+    .header h1 { font-size: 26px; }
+    .card { padding: 20px; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .card-footer { grid-template-columns: 1fr; gap: 12px; }
+    .comparison-table { font-size: 12px; }
+    .comparison-table th, .comparison-table td { padding: 10px 10px; }
+  }
+
+  /* -- Animations -- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card:nth-child(2) { animation-delay: 0.05s; }
+  .card:nth-child(3) { animation-delay: 0.1s; }
+  .card:nth-child(4) { animation-delay: 0.15s; }
+  .card:nth-child(5) { animation-delay: 0.2s; }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="label">Comparison</div>
+    <h1>Event App Comparison</h1>
+    <p>A breakdown of the best event management apps, ranked by itinerary, event info, photos, and messaging capabilities.</p>
+    <div class="requirements">
+      <span>Itinerary management</span>
+      <span>Event information</span>
+      <span>Photo functionality</span>
+      <span>Contact & messaging</span>
+    </div>
+  </div>
+
+  <!-- Joy -->
+  <div class="card recommended">
+    <div class="card-header">
+      <div>
+        <div class="card-title-row">
+          <h2><a href="https://withjoy.com" target="_blank" rel="noopener">Joy</a></h2>
+          <a href="https://withjoy.com" target="_blank" rel="noopener" class="domain">withjoy.com ↗</a>
+        </div>
+        <div class="subtitle">The most complete single app. Free, polished, covers all four requirements.</div>
+      </div>
+      <span class="badge recommended">Recommended</span>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-label">Itinerary</div>
+        <div class="feature-value">Multi-day schedule builder with times, locations, descriptions</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Event Info</div>
+        <div class="feature-value">Venue details, maps, travel, accommodations, dress code, FAQs</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Photos</div>
+        <div class="feature-value">Unlimited shared albums, guest uploads, live slideshow</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Messaging</div>
+        <div class="feature-value">Built-in announcements and guest messaging</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">WhatsApp</div>
+        <div class="feature-value">Share links only (no native integration)</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">iOS App</div>
+        <div class="feature-value">Native, 4.8 stars</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Price</div>
+        <div class="feature-value">Free (premium design upgrades optional)</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-footer-item">
+        <div class="footer-label">Best for</div>
+        <p>Multi-day events needing a single, polished solution at no cost.</p>
+      </div>
+      <div class="card-footer-item">
+        <div class="footer-label limit">Limitation</div>
+        <p>Wedding-branded, though the tools work for any event.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partiful -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title-row">
+          <h2><a href="https://partiful.com" target="_blank" rel="noopener">Partiful</a></h2>
+          <a href="https://partiful.com" target="_blank" rel="noopener" class="domain">partiful.com ↗</a>
+        </div>
+        <div class="subtitle">The trendiest option. Gorgeous UX, strong photo sharing, viral invite flow.</div>
+      </div>
+      <span class="badge social">Best Social</span>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-label">Itinerary</div>
+        <div class="feature-value">Basic event details only, no multi-day schedule</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Event Info</div>
+        <div class="feature-value">Location, time, description, maps</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Photos</div>
+        <div class="feature-value">Guest photo albums per event</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Messaging</div>
+        <div class="feature-value">Comment threads, SMS text blasts to confirmed guests</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">WhatsApp</div>
+        <div class="feature-value">Share links only</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">iOS App</div>
+        <div class="feature-value">Native, 4.8 stars</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Price</div>
+        <div class="feature-value">Completely free</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-footer-item">
+        <div class="footer-label">Best for</div>
+        <p>Single-day social events where the vibe and invite experience matter most.</p>
+      </div>
+      <div class="card-footer-item">
+        <div class="footer-label limit">Limitation</div>
+        <p>No itinerary builder for complex multi-day events.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luma -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title-row">
+          <h2><a href="https://lu.ma" target="_blank" rel="noopener">Luma</a></h2>
+          <a href="https://lu.ma" target="_blank" rel="noopener" class="domain">lu.ma ↗</a>
+        </div>
+        <div class="subtitle">The only app with real WhatsApp integration via Business API.</div>
+      </div>
+      <span class="badge whatsapp">Best WhatsApp</span>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-label">Itinerary</div>
+        <div class="feature-value">Multi-session events supported, no dedicated itinerary builder</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Event Info</div>
+        <div class="feature-value">Clean event pages with details and location</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Photos</div>
+        <div class="feature-value">No native shared photo album</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Messaging</div>
+        <div class="feature-value">Built-in event group chat, push notifications</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">WhatsApp</div>
+        <div class="feature-value">Native integration: invites, reminders, blasts via WhatsApp</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">iOS App</div>
+        <div class="feature-value">Native, 4.7 stars</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Price</div>
+        <div class="feature-value">Free (Luma Plus $59-69/mo for paid ticket features)</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-footer-item">
+        <div class="footer-label">Best for</div>
+        <p>International guest lists where WhatsApp is the primary communication channel.</p>
+      </div>
+      <div class="card-footer-item">
+        <div class="footer-label limit">Limitation</div>
+        <p>Weakest photo features of the top three.</p>
+      </div>
+    </div>
+    <details class="detail-section">
+      <summary>How Luma's WhatsApp actually works</summary>
+      <ul class="detail-list">
+        <li><strong>Free tier included</strong> - WhatsApp is a core notification channel, not a paid add-on.</li>
+        <li><strong>Auto-routing by country:</strong> US/Canada numbers get SMS, everyone else gets WhatsApp. Based on country code, not overridable.</li>
+        <li><strong>Sends via WhatsApp:</strong> event invites, automated reminders, and custom blasts.</li>
+        <li><strong>Does NOT send via WhatsApp:</strong> event updates (time/location changes) go email + push only. Newsletters are email only.</li>
+        <li><strong>Outbound only.</strong> Guests cannot reply via WhatsApp back into Luma.</li>
+        <li><strong>Phone number required</strong> - guests must link a phone number, otherwise they only get email.</li>
+        <li><strong>Unlimited messages</strong> to registered guests on all plans. Invite limits: 500/week free, 5,000/week on Plus.</li>
+        <li><strong>No delivery analytics.</strong> Hosts cannot see who received or read the WhatsApp message.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- Appy Couple -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title-row">
+          <h2><a href="https://www.appycouple.com" target="_blank" rel="noopener">Appy Couple</a></h2>
+          <a href="https://www.appycouple.com" target="_blank" rel="noopener" class="domain">appycouple.com ↗</a>
+        </div>
+        <div class="subtitle">Premium feel with beautiful templates and strong customization.</div>
+      </div>
+      <span class="badge design">Best Design</span>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-label">Itinerary</div>
+        <div class="feature-value">Multi-event schedule with times, locations, descriptions</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Event Info</div>
+        <div class="feature-value">Venue, travel, FAQs, accommodation suggestions, maps</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Photos</div>
+        <div class="feature-value">Guest photo sharing albums</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Messaging</div>
+        <div class="feature-value">Push notifications and announcements</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">WhatsApp</div>
+        <div class="feature-value">No</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">iOS App</div>
+        <div class="feature-value">Native, well-designed</div>
+      </div>
+      <div class="feature">
+        <div class="feature-label">Price</div>
+        <div class="feature-value">$35-70 one-time</div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <div class="card-footer-item">
+        <div class="footer-label">Best for</div>
+        <p>Events where visual presentation and branding matter.</p>
+      </div>
+      <div class="card-footer-item">
+        <div class="footer-label limit">Limitation</div>
+        <p>Wedding-focused, no messaging between guests.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Comparison -->
+  <div class="section-title">Quick Comparison</div>
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Joy</th>
+        <th>Partiful</th>
+        <th>Luma</th>
+        <th>Appy Couple</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Itinerary</td>
+        <td><span class="pill strong">Strong</span></td>
+        <td><span class="pill weak">Weak</span></td>
+        <td><span class="pill partial">Partial</span></td>
+        <td><span class="pill good">Good</span></td>
+      </tr>
+      <tr>
+        <td>Event info</td>
+        <td><span class="pill strong">Strong</span></td>
+        <td><span class="pill good">Good</span></td>
+        <td><span class="pill good">Good</span></td>
+        <td><span class="pill good">Good</span></td>
+      </tr>
+      <tr>
+        <td>Photos</td>
+        <td><span class="pill good">Good</span></td>
+        <td><span class="pill good">Good</span></td>
+        <td><span class="pill weak">Weak</span></td>
+        <td><span class="pill good">Good</span></td>
+      </tr>
+      <tr>
+        <td>Messaging</td>
+        <td><span class="pill good">Good</span></td>
+        <td><span class="pill good">Good</span></td>
+        <td><span class="pill strong">Strong</span></td>
+        <td><span class="pill none">Basic</span></td>
+      </tr>
+      <tr>
+        <td>WhatsApp</td>
+        <td><span class="pill none">No</span></td>
+        <td><span class="pill none">No</span></td>
+        <td><span class="pill yes">Yes</span></td>
+        <td><span class="pill none">No</span></td>
+      </tr>
+      <tr>
+        <td>iOS quality</td>
+        <td>4.8</td>
+        <td>4.8</td>
+        <td>4.7</td>
+        <td>Good</td>
+      </tr>
+      <tr>
+        <td>Price</td>
+        <td>Free</td>
+        <td>Free</td>
+        <td>Free</td>
+        <td>$35-70</td>
+      </tr>
+      <tr>
+        <td>Multi-day</td>
+        <td><span class="pill yes">Yes</span></td>
+        <td><span class="pill none">No</span></td>
+        <td><span class="pill partial">Partial</span></td>
+        <td><span class="pill yes">Yes</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Also Considered -->
+  <div class="section-title">Also Considered (Not Recommended)</div>
+  <table class="dismissed-table">
+    <thead>
+      <tr>
+        <th>App</th>
+        <th>Why not</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>The Knot / WeddingWire</td><td>No guest app, guests use a mobile website only</td></tr>
+      <tr><td>Whova</td><td>Enterprise pricing ($1,000+), corporate UX, overkill</td></tr>
+      <tr><td>Eventbrite</td><td>Ticketing platform, not event experience management</td></tr>
+      <tr><td>Splash / Cvent / Bizzabo</td><td>Enterprise-only, no guest-facing app for social events</td></tr>
+      <tr><td>Hopin (RingCentral)</td><td>Pivoted to virtual events, 3.4-star iOS app</td></tr>
+      <tr><td>Zola</td><td>Heavily commerce/registry focused, less flexible</td></tr>
+    </tbody>
+  </table>
+
+  <!-- Bottom Line -->
+  <div class="section-title">Bottom Line</div>
+  <div class="bottom-line">
+    <h3>Recommendation</h3>
+    <p><strong>Joy is the safest choice</strong> - it covers all four requirements in one free, polished app. If the event is a single day and the guest experience matters more than a detailed itinerary, Partiful is the most fun option. If WhatsApp communication is critical, Luma is the only real option but you'd need a separate solution for photos.</p>
+    <div class="combo">
+      <strong>Best combo:</strong> Joy for the event hub + a WhatsApp group for real-time chat gives you the best of both worlds without paying anything.
+    </div>
+  </div>
+
+</body>
+</html>
